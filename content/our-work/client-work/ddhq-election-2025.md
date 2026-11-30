@@ -1,8 +1,8 @@
 ---
 title: "Election 2025"
 client: "Decision Desk HQ"
-brief: "Broadcast election graphics and live prediction market visualizations"
-description: "We built on Decision Desk HQ's Election View System through the autumn of 2025 — the broadcast side of their election coverage, including interactive NYC mayoral results and live prediction market data."
+brief: "Broadcast election graphics and interactive results"
+description: "We built on Decision Desk HQ's Election View System through the autumn of 2025 — the broadcast side of their election coverage, including interactive NYC mayoral results."
 role: 'Data Visualization Development'
 date: "2025-11-01"
 technology: 'Vue, D3, WebSockets'
