@@ -1,0 +1,10 @@
+# Serve-only: the image is built by .github/workflows/image.yml.
+# Deploy:   docker compose pull && docker compose up -d
+# Rollback: set image to ghcr.io/room302studio/room302studio:<old sha>, then up -d
+services:
+  room302:
+    image: ghcr.io/room302studio/room302studio:latest
+    container_name: room302
+    restart: always
+    ports:
+      - "127.0.0.1:3012:3012"
