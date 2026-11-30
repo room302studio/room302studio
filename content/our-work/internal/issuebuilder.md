@@ -4,7 +4,7 @@ description: "Transform written Statements of Work into structured GitHub issues
 date: "2024-11-15"
 technology: "Nuxt, AI, GitHub API"
 tags: ["ai", "tools", "productivity"]
-url: "https://issuebuilder.com"
+url: ""
 ---
 IssueBuilder transforms written Statement of Work documents into GitHub issues using AI, making project kickoffs smoother and more systematic.
 
