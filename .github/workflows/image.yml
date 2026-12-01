@@ -1,0 +1,33 @@
+# Build the site image on GitHub, not on the VPS (an on-box Nuxt build swapped
+# the 8 GB VPS to a halt on 2026-11-30 and took every site down).
+# Every push to main publishes ghcr.io/room302studio/room302studio:{latest,<sha>}.
+# Deploy on the VPS:  docker compose pull && docker compose up -d
+name: image
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64
+          push: true
+          tags: |
+            ghcr.io/room302studio/room302studio:latest
+            ghcr.io/room302studio/room302studio:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
